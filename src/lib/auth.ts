@@ -5,7 +5,9 @@ import Google from "next-auth/providers/google"
 import { db } from "./db"
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  adapter: PrismaAdapter(db),
+  trustHost: true,
+  // The Cloudflare-generated client has the same model API but distinct generated types.
+  adapter: PrismaAdapter(db as unknown as Parameters<typeof PrismaAdapter>[0]),
   providers: [GitHub, Google],
   callbacks: {
     session({ session, user }) {
