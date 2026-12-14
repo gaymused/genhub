@@ -10,4 +10,6 @@ Install these values as encrypted Worker secrets from the existing secure config
 
 Before moving `genhub.fun`, verify all public pages, a complete sign-in and sign-out cycle for each provider, authenticated project and profile actions, avatar and cover uploads through the existing Blob integration, LiveKit room actions, and scheduled expiry behavior. Confirm the OAuth application callbacks and the old domain's DNS records. Capture a rollback record of every changed DNS entry. A successful GET of a page is insufficient evidence for those authenticated flows.
 
+The existing Vercel cron calls `/api/cron/expire-projects` at `0 0 * * *`. A Cloudflare scheduled trigger must be implemented and verified with an encrypted `CRON_SECRET` at cutover; do not run it beforehand because it updates production project records. The current Vercel environment listing does not contain `CRON_SECRET`, so the original job may already be inoperative. Investigate its production logs and use a distinct secret for the Cloudflare schedule.
+
 The current Vercel CLI session belongs to another account and cannot manage the production domain. The DNS cutover and production README link update remain blocked until domain administration is available. Do not create a replacement Vercel project or change nameservers as a shortcut.
